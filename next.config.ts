@@ -36,6 +36,7 @@ const nextConfig = {
     ],
   },
   experimental: {
+    agentUpgrade: "security",
     serverActions: { bodySizeLimit: '5mb' },
     optimizePackageImports: ['lucide-react', 'framer-motion'],
   },

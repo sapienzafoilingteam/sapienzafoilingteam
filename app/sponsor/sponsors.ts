@@ -10,6 +10,5 @@ export const sponsors = [
   { name: 'Romana Diesel', link: 'https://www.romanadiesel.com/', logo: 'romanadiesel.png', width: 250, height: 40 },
   { name: 'ESSS', link: 'https://www.esss.co/', logo: 'ESSS.svg', width: 200, height: 80 },
   { name: 'PCBWay', link: 'https://www.pcbway.com/', logo: 'pcbway.svg', width: 320, height: 88 },
-  { name: 'Scuola Vela Ventotene', link: 'https://www.scuolavelaventotene.it/', logo: 'scuola-vela-ventotene.jpg', width: 774, height: 225 },
   { name: 'Vela Club Campione del Garda', link: 'https://www.northwestgardasailing.org/', logo: 'vela-club-campione-del-garda.jpg', width: 318, height: 165 },
 ];

@@ -35,7 +35,7 @@
     "lodash.debounce": "^4.0.8",
     "lucide-react": "^0.577.0",
     "marked": "^16.4.2",
-    "next": "16.4.3",
+    "next": "16.5.1",
     "pdf-lib": "^1.17.1",
     "posthog-js": "^1.438.21",
     "qrcode": "^1.5.4",

@@ -16,6 +16,24 @@ export default function SponsorClientPage() {
     {name:'Centro Velico 3V',src:'/sponsors/3v.svg',href:'https://www.centrovelico3v.it',group:it?'Base nautica':'Sailing base'},
     {name:'DIMA — Sapienza',src:'/collaborations/dima-logo.png',width:810,height:332,href:'https://www.dima.uniroma1.it/dima/',group:it?'Collaborazione':'Collaboration'},
     {name:'INM — CNR',src:'/collaborations/inm.png',href:'https://www.inm.cnr.it/',group:it?'Collaborazione':'Collaboration'},
+    {
+      name: it ? 'Laboratorio Materiali e Strutture — DISG Sapienza' : 'Materials and Structures Laboratory — DISG Sapienza',
+      location: 'Via Gramsci 53',
+      src: 'https://disg.web.uniroma1.it/sites/default/files/sapienza_logo/LoghettoDISG_15.png',
+      width: 148,
+      height: 80,
+      unoptimized: true,
+      href: 'https://disg.web.uniroma1.it/it/laboratori-materiali-e-strutture',
+      group: it ? 'Collaborazione' : 'Collaboration',
+    },
+    {
+      name: 'Lega Navale Italiana — Ventotene',
+      src: '/sponsors/scuola-vela-ventotene.png',
+      width: 746,
+      height: 226,
+      href: 'https://www.leganavale.it/ventotene/home',
+      group: it ? 'Collaborazione' : 'Collaboration',
+    },
   ];
   return <main className="sft-root sft-content-page">
     <div className="sft-page-container">
@@ -38,8 +56,8 @@ export default function SponsorClientPage() {
         <h2 id="network-heading" className="sft-display">{it?'Base nautica e collaborazioni':'Sailing base & collaborations'}</h2>
         <div className="sft-network-grid">{partners.map(partner=><Card className="sft-sponsor-card" key={partner.name}><a href={partner.href} target="_blank" rel="noopener noreferrer" onClick={()=>track(partner.name)}>
           <p className="sft-eyebrow">{partner.group}</p>
-          <div className="sft-sponsor-logo"><Image className={partner.src === '/collaborations/dima-logo.png' ? 'sft-dima-logo' : undefined} src={partner.src} alt="" width={partner.width ?? 240} height={partner.height ?? 80} sizes="280px" /></div>
-          <span>{partner.name}<ArrowUpRight aria-hidden="true" size={16}/></span>
+          <div className="sft-sponsor-logo"><Image className={partner.src === '/collaborations/dima-logo.png' ? 'sft-dima-logo' : undefined} src={partner.src} alt="" width={partner.width ?? 240} height={partner.height ?? 80} sizes="280px" unoptimized={partner.unoptimized} /></div>
+          <span><span>{partner.name}{partner.location && <><br />{partner.location}</>}</span><ArrowUpRight aria-hidden="true" size={16}/></span>
         </a></Card>)}</div>
       </div>
     </section>
