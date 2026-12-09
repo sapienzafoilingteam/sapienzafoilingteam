@@ -11,4 +11,8 @@ export const sponsors = [
   { name: 'ESSS', link: 'https://www.esss.co/', logo: 'ESSS.svg', width: 200, height: 80 },
   { name: 'PCBWay', link: 'https://www.pcbway.com/', logo: 'pcbway.svg', width: 320, height: 88 },
   { name: 'Vela Club Campione del Garda', link: 'https://www.northwestgardasailing.org/', logo: 'vela-club-campione-del-garda.jpg', width: 318, height: 165 },
+  { name: 'Polynt', link: 'https://www.polynt.com/', logo: 'polynt.png', width: 565, height: 240 },
+  { name: 'RECUP', link: 'https://associazionerecup.org/', logo: 'recup.png', width: 463, height: 240 },
+  { name: 'Armacell', link: 'https://www.armacell.com/', logo: 'armacell.png', width: 583, height: 144 },
+  { name: 'Bostik', link: 'https://www.bostik.it/', logo: 'bostik.png', width: 600, height: 262 },
 ];
