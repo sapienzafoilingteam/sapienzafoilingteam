@@ -49,6 +49,7 @@ export default function CookieBanner() {
   const it = language === 'it';
   const pathname = usePathname();
   const consent = useSiteConsent();
+  const hasOptionalServices = analyticsEnabled || mapsEnabled;
   const [open, setOpen] = useState(false);
   const [ready, setReady] = useState(false);
   const [custom, setCustom] = useState(false);
@@ -60,7 +61,7 @@ export default function CookieBanner() {
     clearLegacyAnalytics();
     function openPreferences() {
       setDraft(currentConsent());
-      setCustom(true);
+      setCustom(!analyticsEnabled && mapsEnabled);
       setOpen(true);
     }
     window.addEventListener('open-cookie-preferences', openPreferences);
@@ -115,19 +116,41 @@ export default function CookieBanner() {
         else save(false, false);
         setCustom(false);
       }}>×</button>
-      <h2 id="cookie-preferences-title" tabIndex={-1} ref={heading}>{it ? 'Preferenze cookie' : 'Cookie preferences'}</h2>
-      <p>{it ? 'Scegli quali servizi facoltativi attivare.' : 'Choose which optional services to enable.'} <Link href="/privacy-policy">{it ? 'Informativa privacy' : 'Privacy notice'}</Link></p>
-      {custom && <fieldset className="sft-site-cookie-options">
+      <h2 id="cookie-preferences-title" tabIndex={-1} ref={heading}>
+        {analyticsEnabled && !custom
+          ? (it ? 'Statistiche per migliorare il sito' : 'Analytics to improve the site')
+          : (it ? 'Preferenze cookie' : 'Cookie preferences')}
+      </h2>
+      <p className="sft-site-cookie-description">
+        {!hasOptionalServices
+          ? (it ? 'I servizi facoltativi sono disattivati.' : 'Optional services are disabled.')
+          : analyticsEnabled && !custom
+            ? (it ? 'Con il tuo consenso, Umami ci aiuta a capire da dove arrivano le visite e quali pagine rendere più veloci.' : 'With your consent, Umami helps us understand where visits come from and which pages could be faster.')
+            : (it ? 'Scegli quali servizi facoltativi attivare.' : 'Choose which optional services to enable.')}
+      </p>
+      {!open && <p className="sft-site-cookie-default">
+        {it ? 'Chiudere equivale a rifiutare.' : 'Closing is the same as rejecting.'}
+      </p>}
+      {hasOptionalServices && custom && <fieldset className="sft-site-cookie-options">
         <legend>{it ? 'Servizi facoltativi' : 'Optional services'}</legend>
         {analyticsEnabled && <label><input type="checkbox" checked={draft.analytics} onChange={event => setDraft({ ...draft, analytics: event.target.checked })} /> {it ? 'Statistiche e prestazioni (Umami)' : 'Analytics and performance (Umami)'}</label>}
         {mapsEnabled && <label><input type="checkbox" checked={draft.maps} onChange={event => setDraft({ ...draft, maps: event.target.checked })} /> Google Maps</label>}
-        {!analyticsEnabled && !mapsEnabled && <p>{it ? 'I servizi facoltativi sono disattivati.' : 'Optional services are disabled.'}</p>}
       </fieldset>}
-      <div className="sft-site-cookie-actions">
+      {hasOptionalServices && <div className="sft-site-cookie-actions">
         <Button type="button" variant="outline" onClick={() => save(false, false)}>{it ? 'Rifiuta' : 'Reject'}</Button>
         {analyticsEnabled && !custom && <Button type="button" variant="outline" onClick={() => save(true, consent.maps)}>{it ? 'Accetta statistiche' : 'Accept analytics'}</Button>}
         {custom && <Button type="button" variant="outline" onClick={() => save(draft.analytics, draft.maps)}>{it ? 'Salva preferenze' : 'Save preferences'}</Button>}
-        {!custom && <Button type="button" variant="ghost" onClick={() => { setDraft(currentConsent()); setCustom(true); }}>{it ? 'Personalizza' : 'Customize'}</Button>}
+      </div>}
+      <div className="sft-site-cookie-links">
+        {hasOptionalServices && !custom && (
+          <Button type="button" variant="link" onClick={() => {
+            setDraft(currentConsent());
+            setCustom(true);
+          }}>
+            {it ? 'Scegli per servizio' : 'Choose by service'}
+          </Button>
+        )}
+        <Link href="/privacy-policy">{it ? 'Informativa privacy' : 'Privacy notice'}</Link>
       </div>
     </section>}
   </>;

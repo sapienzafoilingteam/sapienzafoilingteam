@@ -2,11 +2,16 @@ import { act, fireEvent, render, screen } from '@testing-library/react';
 import CookieBanner from '../../components/CookieBanner';
 
 let mockPathname = '/team';
+let mockOptionalServicesEnabled = true;
 
 jest.mock('../../lib/site-consent', () => {
   process.env.NEXT_PUBLIC_SFT_ANALYTICS_ENABLED = 'true';
   process.env.NEXT_PUBLIC_SFT_MAPS_ENABLED = 'true';
-  return jest.requireActual('../../lib/site-consent');
+  return {
+    ...jest.requireActual('../../lib/site-consent'),
+    get analyticsEnabled() { return mockOptionalServicesEnabled; },
+    get mapsEnabled() { return mockOptionalServicesEnabled; },
+  };
 });
 jest.mock('next/web-vitals', () => ({ useReportWebVitals: jest.fn() }));
 
@@ -29,6 +34,7 @@ jest.mock('next/script', () => ({
 beforeEach(() => {
   localStorage.clear();
   mockPathname = '/team';
+  mockOptionalServicesEnabled = true;
 });
 
 afterEach(() => {
@@ -75,4 +81,23 @@ it('tracks public paths only while the updated consent is active', () => {
   rerender(<CookieBanner />);
   expect(track).toHaveBeenCalledTimes(2);
   expect(screen.queryByText('Simula caricamento Umami')).not.toBeInTheDocument();
+});
+
+it('offers a direct accept button when preferences are reopened after refusal', () => {
+  render(<CookieBanner />);
+  fireEvent.click(screen.getByRole('button', { name: 'Rifiuta' }));
+  act(() => window.dispatchEvent(new Event('open-cookie-preferences')));
+  fireEvent.click(screen.getByRole('button', { name: 'Accetta statistiche' }));
+  expect(screen.getByText('Simula caricamento Umami')).toBeInTheDocument();
+});
+
+it('shows only information and close when optional services are disabled', () => {
+  mockOptionalServicesEnabled = false;
+  render(<CookieBanner />);
+  act(() => window.dispatchEvent(new Event('open-cookie-preferences')));
+  expect(screen.getByText(/I servizi facoltativi sono disattivati/)).toBeInTheDocument();
+  expect(screen.queryByRole('button', { name: 'Rifiuta' })).not.toBeInTheDocument();
+  expect(screen.queryByRole('button', { name: 'Accetta statistiche' })).not.toBeInTheDocument();
+  fireEvent.click(screen.getByRole('button', { name: 'Chiudi preferenze' }));
+  expect(localStorage.getItem('sftPrivacyPreferences')).toBeNull();
 });
