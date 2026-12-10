@@ -13,7 +13,6 @@ import { Button } from "@sft/design-system";
 import { EditorialHero } from "@sft/design-system/identity";
 import { useLanguage } from "../context/LanguageContext";
 import { homeTranslations } from "../translations/home";
-import posthog from "posthog-js";
 const slides = [
   [
     "/images/hero-01.jpg",
@@ -75,8 +74,6 @@ export default function HeroSection() {
     }, 5000);
     return () => window.clearInterval(timer);
   }, [paused, reducedMotion]);
-  const track = (type: string) =>
-    posthog.capture("hero_cta_clicked", { cta_type: type, section: "hero" });
   return (
     <div
       className="sft-site-hero-wrap"
@@ -152,13 +149,13 @@ export default function HeroSection() {
         actions={
           <>
             <Button asChild variant="secondary" size="lg">
-              <Link href="/team" onClick={() => track("learn_more")}>
+              <Link href="/team">
                 {t.learnMoreButton}
                 <ArrowUpRight />
               </Link>
             </Button>
             <Button asChild variant="outline" size="lg">
-              <Link href="/boat" onClick={() => track("view_boat")}>
+              <Link href="/boat">
                 {t.viewMothButton}
                 <ArrowUpRight />
               </Link>

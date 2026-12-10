@@ -2,7 +2,6 @@
 
 import React from 'react';
 import { Facebook, Linkedin, Instagram } from 'lucide-react';
-import posthog from 'posthog-js';
 import { Button } from '@sft/design-system';
 import { useLanguage } from '../context/LanguageContext';
 
@@ -11,17 +10,12 @@ interface ShareButtonsProps {
   articleTitle: string;
 }
 
-const ShareButtons: React.FC<ShareButtonsProps> = ({ articleId, articleTitle }) => {
+const ShareButtons: React.FC<ShareButtonsProps> = ({ articleTitle }) => {
   const {language} = useLanguage();
   const it = language === 'it';
   const shareUrl = typeof window !== 'undefined' ? window.location.href : '';
 
   const handleShare = (platform: 'facebook' | 'linkedin' | 'instagram') => {
-    posthog.capture('blog_post_shared', {
-      post_id: articleId,
-      platform: platform
-    });
-
     let url = '';
     switch (platform) {
       case 'facebook':

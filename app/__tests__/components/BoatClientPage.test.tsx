@@ -1,7 +1,6 @@
 import { render, screen, fireEvent, within } from '@testing-library/react';
 import BoatClientPage from '../../boat/BoatClientPage';
 jest.mock('../../context/LanguageContext',()=>({useLanguage:()=>({language:'it'})}));
-jest.mock('posthog-js/react',()=>({usePostHog:()=>({capture:jest.fn()})}));
 
 it('la selezione aggiorna nome e immagine del componente, mantenendo la foto del rig',()=>{
   const {container}=render(<BoatClientPage />);

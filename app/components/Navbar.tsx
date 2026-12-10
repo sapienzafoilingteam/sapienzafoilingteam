@@ -9,7 +9,6 @@ import { useLanguage } from "../context/LanguageContext";
 import { navbarTranslations } from "../translations/navbar";
 import { sftDayPromoTranslations } from "../translations/sftDayPromo";
 import { isSftDayPromoActive } from "../lib/sft-day-promo";
-import posthog from "posthog-js";
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [compact, setCompact] = useState(false);
@@ -51,12 +50,6 @@ export default function Navbar() {
     window.addEventListener("scroll", update, { passive: true });
     return () => window.removeEventListener("scroll", update);
   }, []);
-  const track = (to: string, type: "menu" | "cta") =>
-    posthog.capture("page_navigation", {
-      from_page: path,
-      to_page: to,
-      navigation_type: type,
-    });
   if (path?.startsWith("/admin")) return null;
   return (
     <header className="sft-root sft-site-header" data-compact={compact && !open}>
@@ -111,7 +104,6 @@ export default function Navbar() {
               className="sft-site-sftday-link"
               aria-label={promo.navAria}
               aria-current={path === "/sft-day" ? "page" : undefined}
-              onClick={() => track("/sft-day", "menu")}
             >
               <span className="sft-site-sftday-label">{promo.navLabel}</span>
               <span className="sft-site-sftday-date" aria-hidden="true">
@@ -125,14 +117,13 @@ export default function Navbar() {
               className={item.href === "/boat" ? "sft-site-boat-link" : undefined}
               key={item.href}
               aria-current={path === item.href ? "page" : undefined}
-              onClick={() => track(item.href, "menu")}
             >
               {item.label}
               {item.href === "/boat" && <ArrowUpRight aria-hidden="true" />}
             </Link>
           ))}
           <Button asChild variant="brand">
-            <Link href="/career" onClick={() => track("career", "cta")}>
+            <Link href="/career">
               {t.career}
             </Link>
           </Button>
@@ -186,7 +177,6 @@ export default function Navbar() {
                 aria-current={path === "/sft-day" ? "page" : undefined}
                 onClick={() => {
                   setOpen(false);
-                  track("/sft-day", "menu");
                 }}
               >
                 <span className="sft-site-sftday-label">{promo.navLabel}</span>
@@ -203,7 +193,6 @@ export default function Navbar() {
                 aria-current={path === item.href ? "page" : undefined}
                 onClick={() => {
                   setOpen(false);
-                  track(item.href, "menu");
                 }}
               >
                 {item.label}
@@ -215,7 +204,6 @@ export default function Navbar() {
                 href="/career"
                 onClick={() => {
                   setOpen(false);
-                  track("career", "cta");
                 }}
               >
                 {t.career}

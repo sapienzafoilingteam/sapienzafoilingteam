@@ -7,7 +7,6 @@ import { ArrowRight, Calendar, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useLanguage } from '../context/LanguageContext';
 import { recruitingPopupTranslations } from '../translations/recruitingPopup';
-import { usePostHog } from 'posthog-js/react';
 
 // Recruiting deadline: End of October 4th, 2026 (Rome time UTC+2)
 const RECRUITING_DEADLINE = new Date('2026-10-04T23:59:59+02:00').getTime();
@@ -18,7 +17,6 @@ export default function RecruitingPopup() {
   const [isOpen, setIsOpen] = useState(false);
   const pathname = usePathname();
   const { language } = useLanguage();
-  const posthog = usePostHog();
   const t = recruitingPopupTranslations[language] || recruitingPopupTranslations.it;
 
   useEffect(() => {
@@ -45,35 +43,28 @@ export default function RecruitingPopup() {
     // Show popup after a slight delay to allow initial page render
     const timer = setTimeout(() => {
       setIsOpen(true);
-      try {
-        posthog?.capture('recruiting_popup_shown', { pathname, language });
-      } catch {
-        // Analytics failure shouldn't affect UI
-      }
     }, 700);
 
     return () => clearTimeout(timer);
-  }, [pathname, language, posthog]);
+  }, [pathname, language]);
 
   const handleDismiss = useCallback(() => {
     setIsOpen(false);
     try {
       localStorage.setItem(DISMISS_STORAGE_KEY, (Date.now() + DISMISS_DURATION_MS).toString());
-      posthog?.capture('recruiting_popup_dismissed', { pathname });
     } catch {
       // Ignore storage errors
     }
-  }, [pathname, posthog]);
+  }, [pathname]);
 
   const handleCtaClick = useCallback(() => {
     setIsOpen(false);
     try {
       localStorage.setItem(DISMISS_STORAGE_KEY, (Date.now() + DISMISS_DURATION_MS).toString());
-      posthog?.capture('recruiting_popup_cta_clicked', { pathname });
     } catch {
       // Ignore storage errors
     }
-  }, [pathname, posthog]);
+  }, [pathname]);
 
   // Handle ESC key press
   useEffect(() => {

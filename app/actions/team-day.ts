@@ -5,13 +5,14 @@ import { deliverBookingEmails } from '@/app/lib/team-day-email';
 import type { TicketView } from '@/app/lib/team-day-ticket-types';
 import { publicSourceHash, consumePublicLimit } from '@/app/lib/public-action-security';
 import { supabaseAdmin } from '@/app/lib/supabase-admin';
-import { getTeamDayPaymentUrl, getTeamDayBankDetails, TEAM_DAY_CLOSES_AT, TEAM_DAY_PRICE_EUR } from '@/app/lib/team-day-config';
+import { getTeamDayPaymentUrl, getTeamDayBankDetails, TEAM_DAY_ARCHIVED, TEAM_DAY_CLOSES_AT, TEAM_DAY_PRICE_EUR } from '@/app/lib/team-day-config';
 import { validateTeamDayInput, type TeamDayBankTransfer } from '@/app/lib/team-day-validation';
 
 export async function submitTeamDayRegistration(input: unknown): Promise<
   { success: true; code: string; tickets: TicketView[]; emailPending: boolean; paymentUrl?: string; bankTransfer?: TeamDayBankTransfer } |
   { success: false; error: 'invalid' | 'unavailable' | 'closed' | 'duplicate' }
 > {
+  if (TEAM_DAY_ARCHIVED) return { success: false, error: 'closed' };
   const data = validateTeamDayInput(input);
   if (!data) return { success: false, error: 'invalid' };
   const paymentUrl = getTeamDayPaymentUrl(data.payment);
@@ -32,7 +33,7 @@ export async function submitTeamDayRegistration(input: unknown): Promise<
       p_participants: (data.participants ?? []).map(p => ({ firstName:p.firstName,lastName:p.lastName,email:p.email ?? null,dietaryNotes:p.dietaryNotes ?? null })),
     });
     if (error || typeof result !== 'string') {
-      if (error?.code === '22023' && Date.now() >= Date.parse(TEAM_DAY_CLOSES_AT)) return { success:false,error:'closed' };
+      if (error?.code === '22023' && Date.now() >= Date.parse(TEAM_DAY_CLOSES_AT)) return { success: false, error: 'closed' };
       if (error?.code === '23505') return { success: false, error: 'duplicate' };
       // Keep attendee details, tokens and database errors out of public responses/logs.
       console.error('SFT Day registration could not be saved', error?.code ?? 'invalid_response');

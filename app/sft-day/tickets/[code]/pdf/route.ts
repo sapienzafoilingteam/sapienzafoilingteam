@@ -1,3 +1,4 @@
+import { verifySession } from '@/app/lib/supabase-server';
 import { getTicketByCode } from '@/app/lib/team-day-tickets';
 import { createTeamDayTicketPdf } from '@/app/lib/team-day-pdf';
 import { parseTicketCode } from '@/app/lib/team-day-ticket-types';
@@ -7,6 +8,8 @@ export async function GET(_request: Request, { params }: { params: Promise<{ cod
   const code = parseTicketCode((await params).code);
   if (!code) return new Response('Biglietto non trovato',{status:404,headers});
   try {
+    const user = await verifySession();
+    if (user?.app_metadata?.role !== 'admin') return new Response('Biglietto non trovato', { status: 404, headers });
     const ticket = await getTicketByCode(code);
     if (!ticket) return new Response('Biglietto non trovato',{status:404,headers});
     // Used/cancelled tickets can still be downloaded, with their current state clearly printed.

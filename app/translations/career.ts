@@ -4,13 +4,13 @@ export const careerTranslations = {
       kicker: 'RECRUITING',
       title: 'JOIN THE TEAM',
       description:
-        'We design and build a sustainable foiling Moth for the international SuMoth Challenge. Recruitment is currently closed. If you study at Sapienza, you can still send an unsolicited application.',
+        'We design and build a sustainable foiling Moth for the international SuMoth Challenge. Recruitment is currently paused.',
       statusCard: {
         label: 'STATUS',
         badge: 'Recruitment closed',
-        deadline: 'Unsolicited applications only',
+        deadline: 'Applications paused',
         subtext:
-          'We are currently accepting unsolicited applications only. Tell us which departments interest you and send your CV and a short motivation letter. We will contact you if a suitable opportunity becomes available.',
+          'Applications will reopen when a new recruitment round is announced.',
         ctaButton: 'Send an unsolicited application',
         secondaryCta: 'Departments',
       },
@@ -23,8 +23,8 @@ export const careerTranslations = {
         number: '01',
         title: 'APPLICATION',
         description:
-          'Use the form to send an unsolicited application with your CV, motivation letter, and optional portfolio. Recruitment is currently closed: submitting the form does not guarantee an interview or a place on the team.',
-        deadlineBadge: 'Unsolicited applications only',
+          'This page will show how to apply when recruitment reopens.',
+        deadlineBadge: 'Applications paused',
       },
       step2: {
         number: '02',
@@ -57,7 +57,7 @@ export const careerTranslations = {
     banner: {
       title: 'Ready to join?',
       description:
-        'Recruitment is currently closed. Sapienza students from all degree programs can still send an unsolicited application.',
+        'Recruitment is currently paused. Check this page for the next round.',
       cta: 'Send an unsolicited application',
       secondary: 'Departments',
     },
@@ -81,7 +81,7 @@ export const careerTranslations = {
         },
         {
           q: 'When does recruiting happen?',
-          a: 'Recruitment is currently closed. We are only accepting unsolicited applications and will contact candidates if a suitable department opportunity becomes available.',
+          a: 'Recruitment is currently paused. We will publish the next round here.',
         },
         {
           q: 'Is there a written exam?',
@@ -105,13 +105,13 @@ export const careerTranslations = {
       kicker: 'RECRUITING',
       title: 'ENTRA NEL TEAM',
       description:
-        'Progettiamo e costruiamo un Moth foiling sostenibile per la SuMoth Challenge internazionale. Le selezioni sono momentaneamente chiuse. Se studi a La Sapienza, puoi comunque inviarci una candidatura spontanea.',
+        'Progettiamo e costruiamo un Moth foiling sostenibile per la SuMoth Challenge internazionale. Le candidature sono temporaneamente sospese.',
       statusCard: {
         label: 'STATO',
         badge: 'Selezioni chiuse',
-        deadline: 'Solo candidature spontanee',
+        deadline: 'Candidature sospese',
         subtext:
-          'Al momento accettiamo solo candidature spontanee. Indicaci i reparti di tuo interesse e inviaci CV e una breve lettera motivazionale. Ti contatteremo se si presenterà un’opportunità adatta al tuo profilo.',
+          'Le candidature riapriranno con il prossimo ciclo di selezione.',
         ctaButton: 'Invia una candidatura spontanea',
         secondaryCta: 'I Reparti',
       },
@@ -124,8 +124,8 @@ export const careerTranslations = {
         number: '01',
         title: 'CANDIDATURA',
         description:
-          'Invia una candidatura spontanea tramite il form, allegando CV, lettera motivazionale ed eventuale portfolio. Le selezioni sono momentaneamente chiuse: l’invio non garantisce un colloquio o l’ingresso nel team.',
-        deadlineBadge: 'Solo candidature spontanee',
+          'Alla riapertura pubblicheremo qui le modalità di candidatura.',
+        deadlineBadge: 'Candidature sospese',
       },
       step2: {
         number: '02',
@@ -158,7 +158,7 @@ export const careerTranslations = {
     banner: {
       title: 'Vuoi unirti a noi?',
       description:
-        'Le selezioni sono momentaneamente chiuse. Gli studenti di tutti i corsi di laurea di Sapienza possono comunque inviare una candidatura spontanea.',
+        'Le candidature sono sospese. Le prossime selezioni saranno annunciate su questa pagina.',
       cta: 'Invia una candidatura spontanea',
       secondary: 'Scopri i Reparti',
     },
@@ -182,7 +182,7 @@ export const careerTranslations = {
         },
         {
           q: 'Quando si svolgono le selezioni?',
-          a: 'Al momento le selezioni sono chiuse. Accettiamo solo candidature spontanee e contatteremo i candidati se si presenteranno opportunità adatte alle esigenze dei reparti.',
+          a: 'Le candidature sono sospese. Pubblicheremo qui le prossime selezioni.',
         },
         {
           q: 'C’è una prova scritta?',

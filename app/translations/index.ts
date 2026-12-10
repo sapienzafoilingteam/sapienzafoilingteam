@@ -14,7 +14,6 @@ export { homeTranslations } from './home';
 export { navbarTranslations } from './navbar';
 export { pastEventsTranslations } from './pastEvents';
 export { presentationTranslations } from './presentation';
-export { privacy as privacyTranslations } from './privacy';
 export { signatureTranslations } from './signature';
 export { sponsorTranslations } from './sponsor';
 export { sumothRulebookTranslations } from './sumothRulebook';
@@ -34,7 +33,6 @@ import { homeTranslations } from './home';
 import { navbarTranslations } from './navbar';
 import { pastEventsTranslations } from './pastEvents';
 import { presentationTranslations } from './presentation';
-import { privacy } from './privacy';
 import { signatureTranslations } from './signature';
 import { sponsorTranslations } from './sponsor';
 import { sumothRulebookTranslations } from './sumothRulebook';
@@ -54,7 +52,6 @@ export const translations = {
   navbar: navbarTranslations,
   pastEvents: pastEventsTranslations,
   presentation: presentationTranslations,
-  privacy,
   signature: signatureTranslations,
   sponsor: sponsorTranslations,
   sumothRulebook: sumothRulebookTranslations,

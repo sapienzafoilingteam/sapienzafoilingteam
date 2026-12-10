@@ -1,3 +1,5 @@
+export const TEAM_DAY_ARCHIVED = true;
+
 /**
  * Shared window for the SFT Day 2026 campaign (navbar highlight + site popup).
  * The event takes place on 8 November 2026; the promo stays live until the

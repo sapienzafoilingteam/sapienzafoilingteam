@@ -3,7 +3,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowUpRight } from 'lucide-react';
-import { Card, Button, Input } from '@sft/design-system';
+import { Card } from '@sft/design-system';
 import { useLanguage } from '../context/LanguageContext';
 import { blogTranslations } from '../translations/blog';
 import type { Article } from '../lib/types';
@@ -30,13 +30,5 @@ export default function BlogClientPage({articles}:{articles:Article[]}) {
         <div className="sft-blog-copy"><time dateTime={article.created_at}>{new Date(article.created_at).toLocaleDateString(it?'it-IT':'en-US',{year:'numeric',month:'long',day:'numeric'})}</time><h2>{title}</h2><span>{t.readMore}<ArrowUpRight aria-hidden="true" size={18}/></span></div>
       </Link></article></Card>;
     })}</div>}
-      <section className="sft-blog-newsletter" aria-labelledby="newsletter-heading">
-        <h2 id="newsletter-heading" className="sft-display">{it?'Iscriviti alla newsletter per rimanere aggiornato':'Subscribe to the newsletter to stay updated'}</h2>
-        <form onSubmit={event=>event.preventDefault()}>
-          <label htmlFor="newsletter-email">{it?'La tua email':'Your email'}</label>
-          <div><Input id="newsletter-email" type="email" placeholder="nome@email.it" autoComplete="email" aria-describedby="newsletter-status"/><Button type="submit" variant="secondary" disabled>{it?'Iscriviti':'Subscribe'}</Button></div>
-          <p id="newsletter-status">{it?'Iscrizioni in arrivo. Questo modulo è un’anteprima.':'Sign-ups coming soon. This form is a preview.'}</p>
-        </form>
-      </section>
   </div></main>;
 }

@@ -1,5 +1,6 @@
 import 'server-only';
 
+export { TEAM_DAY_ARCHIVED } from './sft-day-promo';
 export const TEAM_DAY_PRICE_EUR = 15;
 export const TEAM_DAY_DATE = '2026-11-08';
 export const TEAM_DAY_CLOSES_AT = '2026-11-08T23:00:00Z';

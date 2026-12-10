@@ -8,11 +8,6 @@ import Footer from "./components/Footer";
 import Navbar from "./components/Navbar";
 import { LanguageProvider } from "./context/LanguageContext";
 
-import { Analytics } from "@vercel/analytics/react";
-import { SpeedInsights } from '@vercel/speed-insights/next';
-import { PHProvider, PostHogPageview } from "./PostHogProvider";
-import { Suspense } from "react";
-import { WebAnalytics } from "./components/WebAnalytics";
 import { geist, geistMono, kelson } from "./fonts";
 
 const SITE_URL = 'https://sapienzafoilingteam.com';
@@ -142,21 +137,12 @@ export default function RootLayout({
         />
       </head>
       <body className={`${geist.variable} ${geistMono.variable} ${kelson.variable} antialiased`}>
-        <PHProvider>
-          <WebAnalytics />
-          <Suspense>
-            <PostHogPageview />
-          </Suspense>
-          <LanguageProvider>
-            <Navbar />
-            <div id="main-content" tabIndex={-1}>{children}</div>
-            <Footer />
-            <Analytics />
-            <SpeedInsights />
-            <ClientModals />
-
-          </LanguageProvider>
-        </PHProvider>
+        <LanguageProvider>
+          <Navbar />
+          <div id="main-content" tabIndex={-1}>{children}</div>
+          <Footer />
+          <ClientModals />
+        </LanguageProvider>
       </body>
     </html>
   );

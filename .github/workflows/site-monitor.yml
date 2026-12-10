@@ -1,0 +1,38 @@
+name: Public site monitor
+
+on:
+  schedule:
+    - cron: '17,47 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sft-public-site-monitor
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/cache/restore@v4
+        with:
+          path: .sft-monitor-state.json
+          key: sft-health-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: sft-health-
+      - name: Check public pages and notify on state change
+        run: node scripts/monitor-public-site.mjs
+        env:
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          SFT_MONITOR_FROM: ${{ secrets.SFT_MONITOR_FROM }}
+          SFT_MONITOR_TO: ${{ secrets.SFT_MONITOR_TO }}
+      - uses: actions/cache/save@v4
+        with:
+          path: .sft-monitor-state.json
+          key: sft-health-${{ github.run_id }}-${{ github.run_attempt }}

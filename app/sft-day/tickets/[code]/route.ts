@@ -1,15 +1,18 @@
+import { verifySession } from '@/app/lib/supabase-server';
 import { getTicketByCode, ticketView } from '@/app/lib/team-day-tickets';
 import { parseTicketCode } from '@/app/lib/team-day-ticket-types';
 export const runtime = 'nodejs';
 const escape = (s: string) => s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]!));
 // Standalone document deliberately bypasses the public marketing layout and its analytics.
-// Ticket codes are bearer secrets and must never be reported to third-party page trackers.
+// Ticket details and PDFs require an authenticated administrator.
 export async function GET(_request: Request, { params }: { params: Promise<{code:string}> }) {
   const headers = { 'Content-Type':'text/html; charset=utf-8', 'Cache-Control':'private, no-store', 'Referrer-Policy':'no-referrer',
     'X-Robots-Tag':'noindex, nofollow, noarchive', 'Content-Security-Policy':"default-src 'none'; img-src data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'" };
   const code = parseTicketCode((await params).code);
   if (!code) return new Response('Biglietto non trovato',{status:404,headers});
   try {
+    const user = await verifySession();
+    if (user?.app_metadata?.role !== 'admin') return new Response('Biglietto non trovato', { status: 404, headers });
     const ticket = await getTicketByCode(code);
     if (!ticket) return new Response('Biglietto non trovato',{status:404,headers});
     const view = await ticketView(ticket);

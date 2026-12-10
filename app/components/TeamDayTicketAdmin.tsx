@@ -6,6 +6,7 @@ import {
   Copy, Download, ExternalLink, Loader2, Mail, QrCode, ScanLine, Square, Trash2, Wallet, XCircle,
 } from 'lucide-react';
 import { controlTeamDayTicket, deleteArchivedTeamDayParticipant, resendTeamDayTicket, retryTeamDayEmails, setTeamDayPaymentStatus, setTeamDayParticipantArchived } from '@/app/actions/team-day-admin';
+import { TEAM_DAY_ARCHIVED } from '@/app/lib/sft-day-promo';
 import { useLanguage } from '@/app/context/LanguageContext';
 import { personState, ticketQrValue, type PersonState, type TeamDayTicket, type TicketControlResult } from '@/app/lib/team-day-ticket-types';
 
@@ -171,7 +172,7 @@ export function TeamDayEntryControl({ onChanged }: { onChanged: () => void }) {
             </div>
           )}
 
-          <div className="sft-day-email-retry mt-4 flex flex-wrap gap-2 border-t border-[var(--border)] pt-3 lg:mt-5">
+          {!TEAM_DAY_ARCHIVED && <div className="sft-day-email-retry mt-4 flex flex-wrap gap-2 border-t border-[var(--border)] pt-3 lg:mt-5">
             <Button type="button" variant="outline" size="sm" className="h-10 w-full sm:w-auto" disabled={busy} onClick={async () => {
               if (lock.current) return; lock.current = true; setBusy(true); setMessage('');
               try { const outcome = await retryTeamDayEmails(); setMessage(`${t.done} ${outcome.processed} ${language === 'it' ? 'inviate' : 'sent'}, ${outcome.errors} ${language === 'it' ? 'non inviate' : 'failed'}.`); onChanged(); }
@@ -179,7 +180,7 @@ export function TeamDayEntryControl({ onChanged }: { onChanged: () => void }) {
             }}>
               <Mail size={16} aria-hidden="true" />{t.retry}
             </Button>
-          </div>
+          </div>}
         </div>
 
         <div role="status" aria-live="polite" className="sft-day-entry-result mt-4 min-w-0 lg:mt-0">
@@ -352,9 +353,9 @@ export function TeamDayAdminTicket({ ticket, onChanged, paymentStatus, idPrefix 
         <Button asChild variant="outline" size="sm" className="h-10 sm:w-auto">
           <a href={pdfHref}><Download size={16} aria-hidden="true" />{t.pdf}</a>
         </Button>
-        <Button type="button" variant="outline" size="sm" className="h-10 sm:w-auto" disabled={busy || archived || !email || ticket.status === 'cancelled' || ticket.emailStatus === 'review' || ticket.emailStatus === 'sending'} onClick={() => void mutate('resend')}>
+        {!TEAM_DAY_ARCHIVED && <Button type="button" variant="outline" size="sm" className="h-10 sm:w-auto" disabled={busy || archived || !email || ticket.status === 'cancelled' || ticket.emailStatus === 'review' || ticket.emailStatus === 'sending'} onClick={() => void mutate('resend')}>
           {busy ? <Loader2 size={16} className="animate-spin" aria-hidden="true" /> : <Mail size={16} aria-hidden="true" />}{t.resend}
-        </Button>
+        </Button>}
       </div>
 
       {showQr && (

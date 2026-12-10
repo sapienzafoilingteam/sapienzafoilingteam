@@ -85,7 +85,12 @@ export default function Footer() {
       </div>
       <div className="sft-site-footer-bottom">
         <p>© {new Date().getFullYear()} Sapienza Foiling Team</p>
-        <Link href="/privacy-policy">Privacy Policy</Link>
+        <div className="flex flex-wrap gap-4">
+          <Link href="/privacy-policy">Privacy Policy</Link>
+          <button type="button" className="underline underline-offset-4" onClick={() => window.dispatchEvent(new Event('open-cookie-preferences'))}>
+            {language === 'it' ? 'Preferenze cookie' : 'Cookie preferences'}
+          </button>
+        </div>
       </div>
     </footer>
   );

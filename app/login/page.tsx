@@ -5,6 +5,7 @@ import { Lock, Mail, AlertCircle } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { authTranslations } from '../translations/auth';
 import { supabase } from '../lib/supabase';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 
 // Security constants
@@ -201,6 +202,9 @@ export default function LoginPage() {
                   )}
                 </div>
 
+                <Link href="/privacy-policy" className="text-sm underline">
+                  {language === 'it' ? 'Informativa privacy per l’area riservata' : 'Privacy notice for the admin area'}
+                </Link>
                 {/* Submit Button */}
                 <div>
                   <button

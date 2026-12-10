@@ -68,8 +68,8 @@ Le variabili `NEXT_PUBLIC_*` sono accessibili al browser. Tutte le altre della t
 | `NEXT_PUBLIC_SUPABASE_URL` | URL del progetto Supabase; obbligatoria. |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Chiave pubblica Supabase per client browser e sessioni; obbligatoria. |
 | `SUPABASE_SERVICE_ROLE_KEY` | Accesso server a dati, Storage e RPC; obbligatoria. Non usare il prefisso `NEXT_PUBLIC_`. |
-| `NEXT_PUBLIC_POSTHOG_KEY` | Chiave del progetto PostHog per analytics. Il provider viene inizializzato nel browser: configurarla per usare l’integrazione; non esiste un interruttore d’ambiente dedicato per disabilitarla. |
-| `NEXT_PUBLIC_POSTHOG_HOST` | Endpoint PostHog del proprio progetto, ad esempio `https://eu.posthog.com`. |
+| `NEXT_PUBLIC_SFT_ANALYTICS_ENABLED` | Carica Umami solo dopo il consenso. Impostare `true` dopo la verifica di titolare, fornitori e informativa. |
+| `NEXT_PUBLIC_SFT_MAPS_ENABLED` | Permette di attivare Google Maps dai Contatti. Impostare `true` dopo la stessa verifica. |
 | `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` | Necessarie ai moduli che inviano notifiche allo staff tramite Telegram (`presentation` e `signature`). |
 | `SFT_DAY_PAYPAL_URL` | Link HTTPS PayPal; senza un valore valido il metodo è disabilitato. Compatibile con `TEAM_DAY_PAYPAL_URL`. |
 | `SFT_DAY_REVOLUT_URL` | Link HTTPS Revolut; precede `TEAM_DAY_REVOLUT_URL` e il valore predefinito nel codice. |
@@ -265,8 +265,13 @@ Segnalare vulnerabilità secondo [SECURITY.md](SECURITY.md).
 - [Migrazioni SFT Day](docs/admin/sft-day-migrations.md)
 - [Audit e interventi documentati](docs/audit/README.md)
 - [Analisi di sicurezza del 26 ottobre 2026](docs/security/security-audit-2026-10-26.md) e [note di remediation](docs/security/remediation-2026-10-26.md)
-- [Privacy nel repository](privacy.md) e [informativa pubblica](https://sapienzafoilingteam.com/privacy-policy)
+- [Informativa pubblica](https://sapienzafoilingteam.com/privacy-policy)
 
 Gli audit e i resoconti sotto `docs/` descrivono lo stato alle rispettive date: non attestano da soli la configurazione o la sicurezza attuale di produzione.
 
 Il codice è distribuito con [licenza MIT](LICENSE).
+
+
+### Monitoraggio sito pubblico
+
+Il workflow GitHub Actions `Public site monitor` verifica home, Contatti, Blog e informativa ogni 30 minuti. Conferma gli errori con un secondo tentativo. Invia un avviso via Resend quando cambia lo stato, incluso il ripristino. Configurare i secret del repository `RESEND_API_KEY`, `SFT_MONITOR_FROM` (mittente verificato da Resend) e `SFT_MONITOR_TO` (recapito privato concordato). Per un controllo manuale senza invio usare `node scripts/monitor-public-site.mjs --check-only`.

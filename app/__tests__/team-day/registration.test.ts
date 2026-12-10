@@ -1,3 +1,8 @@
+let mockArchived = false;
+jest.mock('@/app/lib/team-day-config', () => ({
+  ...jest.requireActual('@/app/lib/team-day-config'),
+  get TEAM_DAY_ARCHIVED() { return mockArchived; },
+}));
 jest.mock('@/app/lib/public-action-security', () => ({ publicSourceHash: jest.fn().mockResolvedValue('test-source-hash'), consumePublicLimit: jest.fn().mockResolvedValue(true) }));
 jest.mock('@/app/lib/team-day-tickets', () => ({ getBookingTickets: jest.fn().mockResolvedValue([]), ticketView: jest.fn() }));
 jest.mock('@/app/lib/team-day-email', () => ({ deliverBookingEmails: jest.fn().mockResolvedValue(undefined) }));
@@ -19,6 +24,7 @@ const from = jest.mocked(supabaseAdmin.from);
 
 beforeEach(() => {
   jest.clearAllMocks();
+  mockArchived = false;
   jest.spyOn(Date, 'now').mockReturnValue(Date.parse('2026-10-26T12:00:00Z'));
   process.env.SUPABASE_SERVICE_ROLE_KEY = 'test-only-key';
   delete process.env.TEAM_DAY_PAYPAL_URL;
@@ -73,6 +79,11 @@ it('returns a configured payment link only after storing registration', async ()
 it('handles duplicate emails without exposing a booking code', async () => {
   rpc.mockResolvedValue({ data: null, error: { code: '23505' } } as never);
   expect(await submitTeamDayRegistration(input)).toEqual({ success: false, error: 'duplicate' });
+});
+it('rejects archived event registrations before touching storage', async () => {
+  mockArchived = true;
+  await expect(submitTeamDayRegistration(input)).resolves.toEqual({ success: false, error: 'closed' });
+  expect(rpc).not.toHaveBeenCalled();
 });
 it('closes registration at the end of the Rome event date', async () => {
   jest.mocked(Date.now).mockReturnValue(Date.parse('2026-11-08T23:00:00Z'));

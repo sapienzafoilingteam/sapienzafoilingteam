@@ -45,3 +45,6 @@ next-env.d.ts
 
 # Independent local event preview
 .next-local-preview/
+
+# Local health monitor state
+.sft-monitor-state.json

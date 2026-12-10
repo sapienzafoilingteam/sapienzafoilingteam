@@ -18,9 +18,6 @@ jest.mock('framer-motion', () => ({
   },
 }));
 
-jest.mock('posthog-js/react', () => ({
-  usePostHog: () => ({ capture: jest.fn() }),
-}));
 
 const renderWithProvider = (component: React.ReactElement) =>
   render(<LanguageProvider>{component}</LanguageProvider>);

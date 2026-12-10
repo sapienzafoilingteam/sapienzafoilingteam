@@ -3,13 +3,16 @@ import CookieBanner from '../../components/CookieBanner';
 
 let mockPathname = '/team';
 
+jest.mock('../../lib/site-consent', () => {
+  process.env.NEXT_PUBLIC_SFT_ANALYTICS_ENABLED = 'true';
+  process.env.NEXT_PUBLIC_SFT_MAPS_ENABLED = 'true';
+  return jest.requireActual('../../lib/site-consent');
+});
+jest.mock('next/web-vitals', () => ({ useReportWebVitals: jest.fn() }));
+
 jest.mock('next/navigation', () => ({ usePathname: () => mockPathname }));
 jest.mock('../../context/LanguageContext', () => ({
   useLanguage: () => ({ language: 'it' }),
-}));
-jest.mock('posthog-js', () => ({
-  opt_in_capturing: jest.fn(),
-  opt_out_capturing: jest.fn(),
 }));
 jest.mock('@sft/design-system', () => ({
   Button: ({ children, onClick }: React.ComponentProps<'button'>) => (
@@ -36,6 +39,7 @@ it('does not load Umami before fresh consent or after refusal', () => {
   localStorage.setItem('cookieConsent', 'accepted');
   const { unmount } = render(<CookieBanner />);
   expect(screen.queryByText('Simula caricamento Umami')).not.toBeInTheDocument();
+  expect(localStorage.getItem('cookieConsent')).toBeNull();
   fireEvent.click(screen.getByRole('button', { name: 'Rifiuta' }));
   unmount();
 

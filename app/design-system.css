@@ -1158,3 +1158,41 @@
   .sft-boat-gallery-stage { aspect-ratio: 4/3; border-radius: 16px; }
   .sft-boat-gallery-thumbnails button { flex-basis: 112px; }
 }
+
+.sft-site-cookie h2 { font-weight: 700; margin-bottom: 8px; }
+.sft-site-cookie a, .sft-contact-map-card a { text-decoration: underline; }
+.sft-site-cookie-actions { flex-wrap: wrap; justify-content: flex-start; }
+.sft-site-cookie-options { display: grid; gap: 8px; margin-bottom: 16px; }
+.sft-site-cookie-options legend { margin-bottom: 8px; font-weight: 600; }
+.sft-contact-map-preview {
+  height: 100%;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background:
+    repeating-linear-gradient(31deg, transparent 0 36px, #fff8 36px 40px, transparent 40px 72px),
+    repeating-linear-gradient(123deg, #e8dfd8 0 36px, #f7efe7 36px 41px, #e8dfd8 41px 84px);
+}
+.sft-contact-map-card {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  max-width: 320px;
+  padding: 18px;
+  border-radius: 12px;
+  color: var(--foreground);
+  background: var(--background);
+  text-align: center;
+}
+.sft-site-cookie-close {
+  position: absolute;
+  inset: 8px 8px auto auto;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  font-size: 24px;
+  line-height: 1;
+}
+.sft-site-cookie-close:focus-visible { outline: 2px solid currentColor; }
+.sft-site-cookie-actions > button:first-child,
+.sft-site-cookie-actions > button:nth-child(2) { flex: 1 1 0; }

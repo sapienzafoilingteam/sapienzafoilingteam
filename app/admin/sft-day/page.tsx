@@ -19,7 +19,7 @@ const PAGE_SIZE = 50;
 const copy = {
   it: {
     title: 'Prenotazioni SFT Day', event: '8 novembre 2026 · dalle 11:00 · Aeroporto dell’Urbe, Via Salaria 825, Roma',
-    publicPage: 'Apri il modulo', refresh: 'Aggiorna', loading: 'Caricamento prenotazioni…',
+    publicPage: 'Apri archivio evento', preview: 'Anteprima modulo', refresh: 'Aggiorna', loading: 'Caricamento prenotazioni…',
     loadError: 'Non è stato possibile caricare le prenotazioni. Riprova.',
     saveError: 'Il pagamento non è stato aggiornato. Riprova.', saved: 'Stato del pagamento aggiornato.',
     empty: 'Non ci sono ancora prenotazioni.', noResults: 'Nessuna prenotazione corrisponde alla ricerca.',
@@ -38,7 +38,7 @@ const copy = {
   },
   en: {
     title: 'SFT Day bookings', event: '8 November 2026 · from 11:00 · Aeroporto dell’Urbe, Via Salaria 825, Rome',
-    publicPage: 'Open registration form', refresh: 'Refresh', loading: 'Loading bookings…',
+    publicPage: 'Open event archive', preview: 'Form preview', refresh: 'Refresh', loading: 'Loading bookings…',
     loadError: 'Bookings could not be loaded. Please try again.',
     saveError: 'Payment status could not be updated. Please try again.', saved: 'Payment status updated.',
     empty: 'There are no bookings yet.', noResults: 'No booking matches this search.',
@@ -151,6 +151,7 @@ export default function SftDayAdminPage() {
             <Button type="button" variant="outline" className="h-11 w-full sm:w-auto" disabled={loading || savingId !== null} onClick={() => setRefreshKey((key) => key + 1)}>
               <RefreshCw size={16} aria-hidden="true" />{t.refresh}
             </Button>
+            <Button asChild variant="outline" className="h-11 w-full sm:w-auto"><Link href="/admin/sft-day/preview">{t.preview}</Link></Button>
             <Button asChild variant="outline" className="h-11 w-full sm:w-auto"><Link href="/sft-day">{t.publicPage}<ArrowUpRight size={16} aria-hidden="true" /></Link></Button>
           </div>
         </header>

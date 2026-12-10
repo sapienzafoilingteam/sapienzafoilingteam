@@ -15,7 +15,6 @@ import {
 import { motion, AnimatePresence } from 'framer-motion';
 import { useLanguage } from '../context/LanguageContext';
 import { careerTranslations } from '../translations/career';
-import { usePostHog } from 'posthog-js/react';
 import PageLayout from '../components/PageLayout';
 import { OpenPosition as OpenPositionType } from '../lib/types';
 
@@ -23,12 +22,10 @@ interface CareerClientPageProps {
   initialPositions?: OpenPositionType[];
 }
 
-const FORM_URL = 'https://forms.gle/L5zNXj3dBEpFaX8c9';
 const SUMOTH_URL = 'https://www.sumoth.org';
 
 const CareerClientPage: React.FC<CareerClientPageProps> = () => {
   const { language } = useLanguage();
-  const posthog = usePostHog();
   const t = careerTranslations[language];
 
   // Accordion state: open the first question by default
@@ -37,13 +34,6 @@ const CareerClientPage: React.FC<CareerClientPageProps> = () => {
   const toggleFaq = (index: number) => {
     const nextState = openFaqIndex === index ? null : index;
     setOpenFaqIndex(nextState);
-    if (nextState !== null) {
-      posthog.capture('recruiting_faq_expanded', { questionIndex: index });
-    }
-  };
-
-  const handleApplyClick = (source: string) => {
-    posthog.capture('apply_clicked', { source });
   };
 
   return (
@@ -97,16 +87,6 @@ const CareerClientPage: React.FC<CareerClientPageProps> = () => {
                   </p>
 
                   <div className="pt-2 flex flex-col sm:flex-row gap-3">
-                    <a
-                      href={FORM_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={() => handleApplyClick('hero_status_card')}
-                      className="flex-1 inline-flex items-center justify-center gap-2 bg-white text-brand px-5 py-3.5 rounded-xl font-bold text-sm tracking-wide uppercase hover:bg-gray-100 transition-all shadow-md group"
-                    >
-                      <span>{t.hero.statusCard.ctaButton}</span>
-                      <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
-                    </a>
 
                     <Link
                       href="/team"
@@ -223,7 +203,6 @@ const CareerClientPage: React.FC<CareerClientPageProps> = () => {
                           href={SUMOTH_URL}
                           target="_blank"
                           rel="noopener noreferrer"
-                          onClick={() => handleApplyClick('sumoth_guide_external')}
                           className="inline-flex items-center gap-2 bg-white text-brand px-5 py-3 rounded-xl font-bold text-xs uppercase tracking-wider hover:bg-gray-100 transition-all shadow-md group"
                         >
                           <BookOpen className="w-4 h-4 text-brand" />
@@ -273,16 +252,6 @@ const CareerClientPage: React.FC<CareerClientPageProps> = () => {
                 {t.banner.description}
               </p>
               <div className="pt-2 flex flex-wrap gap-3">
-                <a
-                  href={FORM_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => handleApplyClick('mid_banner_form')}
-                  className="inline-flex items-center gap-2 bg-white text-brand px-6 py-3 rounded-xl font-bold text-xs uppercase tracking-wider hover:bg-gray-100 transition-all shadow-lg hover:shadow-xl group"
-                >
-                  <span>{t.banner.cta}</span>
-                  <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
-                </a>
                 <Link
                   href="/team"
                   className="inline-flex items-center gap-2 bg-white/15 hover:bg-white/25 text-white border border-white/30 px-6 py-3 rounded-xl font-semibold text-xs uppercase tracking-wider transition-all backdrop-blur-sm"

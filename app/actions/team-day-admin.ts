@@ -1,5 +1,7 @@
 'use server';
 
+import { TEAM_DAY_ARCHIVED } from '@/app/lib/team-day-config';
+
 import { deliverTicketEmail, processPendingTicketEmails } from '@/app/lib/team-day-email';
 import { TEAM_DAY_EVENT_ID, parseTicketCode, TICKET_CODE_PATTERN, type TicketControlResult } from '@/app/lib/team-day-ticket-types';
 import { requireAdmin } from '@/app/lib/supabase-server';
@@ -66,6 +68,7 @@ export async function controlTeamDayTicket(value: string, action: 'verify' | 'ch
 }
 export async function resendTeamDayTicket(ticketId: string, requestId: string): Promise<string | undefined> {
   await requireAdmin();
+  if (TEAM_DAY_ARCHIVED) throw new Error('Invio chiuso per questo evento.');
   if (!TICKET_CODE_PATTERN.test(ticketId) || !TICKET_CODE_PATTERN.test(requestId)) throw new Error('Dati non validi.');
   const { data, error } = await supabaseAdmin.rpc('queue_team_day_email',{ p_ticket_id:ticketId,p_request_id:requestId });
   if (error || !data) throw new Error('Reinvio non disponibile. Controlla email, stato e ultimo invio.');
@@ -73,5 +76,6 @@ export async function resendTeamDayTicket(ticketId: string, requestId: string): 
 }
 export async function retryTeamDayEmails() {
   await requireAdmin();
+  if (TEAM_DAY_ARCHIVED) throw new Error('Invio chiuso per questo evento.');
   return processPendingTicketEmails();
 }

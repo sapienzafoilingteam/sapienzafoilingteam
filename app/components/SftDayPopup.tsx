@@ -6,7 +6,6 @@ import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { ArrowRight, X } from 'lucide-react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
-import { usePostHog } from 'posthog-js/react';
 import { useLanguage } from '../context/LanguageContext';
 import { sftDayCountdownTranslations, sftDayPromoTranslations } from '../translations/sftDayPromo';
 import { SFT_DAY_STARTS_AT, getSftDayTimeLeft, isSftDayPromoActive } from '../lib/sft-day-promo';
@@ -20,7 +19,6 @@ export default function SftDayPopup() {
   const cardRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
   const { language } = useLanguage();
-  const posthog = usePostHog();
   const reduceMotion = useReducedMotion();
   const t = sftDayPromoTranslations[language] || sftDayPromoTranslations.it;
   const tc = sftDayCountdownTranslations[language] || sftDayCountdownTranslations.it;
@@ -49,15 +47,10 @@ export default function SftDayPopup() {
 
     const timer = setTimeout(() => {
       setIsOpen(true);
-      try {
-        posthog?.capture('sft_day_popup_shown', { pathname, language });
-      } catch {
-        // Analytics failures must not affect the UI.
-      }
     }, 1200);
 
     return () => clearTimeout(timer);
-  }, [pathname, language, posthog]);
+  }, [pathname, language]);
 
   const rememberDismissal = useCallback(() => {
     try {
@@ -73,22 +66,12 @@ export default function SftDayPopup() {
   const handleDismiss = useCallback(() => {
     setIsOpen(false);
     rememberDismissal();
-    try {
-      posthog?.capture('sft_day_popup_dismissed', { pathname });
-    } catch {
-      // Ignore analytics errors.
-    }
-  }, [pathname, posthog, rememberDismissal]);
+  }, [pathname, rememberDismissal]);
 
   const handleCtaClick = useCallback(() => {
     setIsOpen(false);
     rememberDismissal();
-    try {
-      posthog?.capture('sft_day_popup_cta_clicked', { pathname });
-    } catch {
-      // Ignore analytics errors.
-    }
-  }, [pathname, posthog, rememberDismissal]);
+  }, [pathname, rememberDismissal]);
 
   // Focus handling: move focus into the dialog, keep Tab inside it, restore
   // focus on close and lock background scrolling while it is open.

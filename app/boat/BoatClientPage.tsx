@@ -6,7 +6,6 @@ import { ArrowUpRight } from 'lucide-react';
 import { Button, Card, CardContent } from '@sft/design-system';
 import { useLanguage } from '../context/LanguageContext';
 import { boatTranslations } from '../translations/boat';
-import { usePostHog } from 'posthog-js/react';
 
 type ComponentKey = 'hull' | 'foils' | 'wand' | 'wings' | 'rig' | 'pcb';
 const hotspots: {key:ComponentKey;top:string;left:string}[] = [
@@ -20,11 +19,9 @@ export default function BoatClientPage() {
   const t=boatTranslations[language];
   const [activeKey,setActiveKey]=useState<ComponentKey>('hull');
   const cardRef=useRef<HTMLDivElement>(null);
-  const posthog=usePostHog();
   const current=t.components[activeKey];
   const select=(key:ComponentKey,hotspot=false)=>{
     setActiveKey(key);
-    posthog?.capture('boat_specification_viewed',{section:key});
     if(hotspot&&window.innerWidth<900) cardRef.current?.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
   };
   return <main className="sft-root sft-content-page">

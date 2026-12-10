@@ -1,13 +1,12 @@
 // app/blog/[id]/ArticleClientPage.tsx
 'use client';
 
-import React, { useEffect } from 'react';
+import React from 'react';
 import Link from 'next/link';
 import { useLanguage } from '../../context/LanguageContext';
 import { blogTranslations } from '../../translations/blog';
 import { Calendar, ArrowLeft } from 'lucide-react';
 import { Article } from '../../lib/types';
-import posthog from 'posthog-js';
 import ShareButtons from '../../components/ShareButtons';
 
 interface ArticleClientPageProps {
@@ -23,16 +22,6 @@ export default function ArticleClientPage({
 }: ArticleClientPageProps) {
   const { language } = useLanguage();
 
-  useEffect(() => {
-    if (article) {
-      const activeReadingTime = language === 'en' ? (readingTimeEn || readingTime) : readingTime;
-      posthog.capture('blog_post_viewed', {
-        post_id: article.id,
-        post_title: article.title,
-        reading_time: activeReadingTime,
-      });
-    }
-  }, [article, language, readingTime, readingTimeEn]);
 
   // Format date
   const formatDate = (dateString: string) => {

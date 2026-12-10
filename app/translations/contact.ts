@@ -12,8 +12,8 @@ export const contactTranslations = {
       facebook: 'Facebook'
     },
     joinUs: 'Join Us',
-    joinUsText: 'Explore open positions, join our engineering departments, and build a racing foiler.',
-    goToCareerPage: 'View Open Positions',
+    joinUsText: 'Discover the team’s departments and check the recruitment page for updates.',
+    goToCareerPage: 'Explore the departments',
     collaborateWithUs: 'Partner With Us',
     collaborateWithUsText: 'Collaborate with us as a technical mentor, material supplier, or official sponsor.',
     contactUs: 'Get in Touch'
@@ -31,8 +31,8 @@ export const contactTranslations = {
       facebook: 'Facebook'
     },
     joinUs: 'Unisciti a Noi',
-    joinUsText: 'Scopri i reparti aperti, candidati al team e costruisci con noi un foiler da competizione.',
-    goToCareerPage: 'Scopri i Reparti Aperti',
+    joinUsText: 'Scopri i reparti del team e consulta la pagina delle selezioni per gli aggiornamenti.',
+    goToCareerPage: 'Scopri i reparti',
     collaborateWithUs: 'Collabora con Noi',
     collaborateWithUsText: 'Collabora con noi come partner tecnico, fornitore di materiali o sponsor ufficiale.',
     contactUs: 'Scrivici per Collaborare'
