@@ -19,10 +19,9 @@ export default function SponsorClientPage() {
     {
       name: it ? 'Laboratorio Materiali e Strutture — DISG Sapienza' : 'Materials and Structures Laboratory — DISG Sapienza',
       location: 'Via Gramsci 53',
-      src: 'https://disg.web.uniroma1.it/sites/default/files/sapienza_logo/LoghettoDISG_15.png',
-      width: 148,
-      height: 80,
-      unoptimized: true,
+      src: '/collaborations/disg-logo.png',
+      width: 547,
+      height: 230,
       href: 'https://disg.web.uniroma1.it/it/laboratori-materiali-e-strutture',
       group: it ? 'Collaborazione' : 'Collaboration',
     },
@@ -56,7 +55,7 @@ export default function SponsorClientPage() {
         <h2 id="network-heading" className="sft-display">{it?'Base nautica e collaborazioni':'Sailing base & collaborations'}</h2>
         <div className="sft-network-grid">{partners.map(partner=><Card className="sft-sponsor-card" key={partner.name}><a href={partner.href} target="_blank" rel="noopener noreferrer" onClick={()=>track(partner.name)}>
           <p className="sft-eyebrow">{partner.group}</p>
-          <div className="sft-sponsor-logo"><Image className={partner.src === '/collaborations/dima-logo.png' ? 'sft-dima-logo' : undefined} src={partner.src} alt="" width={partner.width ?? 240} height={partner.height ?? 80} sizes="280px" unoptimized={partner.unoptimized} /></div>
+          <div className="sft-sponsor-logo"><Image className={partner.src === '/collaborations/dima-logo.png' ? 'sft-dima-logo' : undefined} src={partner.src} alt="" width={partner.width ?? 240} height={partner.height ?? 80} sizes="280px" /></div>
           <span><span>{partner.name}{partner.location && <><br />{partner.location}</>}</span><ArrowUpRight aria-hidden="true" size={16}/></span>
         </a></Card>)}</div>
       </div>
