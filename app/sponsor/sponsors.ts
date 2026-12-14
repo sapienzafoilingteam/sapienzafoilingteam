@@ -2,7 +2,7 @@ export const sponsors = [
   { name: 'Fluidodesign', link: 'http://www.fluidodesign.eu/', logo: 'fluidodesign.svg', width: 270, height: 70 },
   { name: 'Gottifredi Maffioli', link: 'https://www.gottifredimaffioli.com/', logo: 'gottifredi.svg', width: 250 },
   { name: 'Harken', link: 'https://www.harken.it/it/home/', logo: 'harken.svg', width: 250 },
-  { name: 'Beta', link: 'https://www.beta-cae.com/', logo: 'beta.svg', width: 200, height: 80 },
+  { name: 'Bygryps', link: 'https://www.bygryps.com/', logo: 'bygryps.webp', width: 300, height: 300 },
   { name: 'Solidworks', link: 'https://www.solidworks.com', logo: 'solidworks.svg', width: 250, height: 80 },
   { name: 'Comaryachts', link: 'https://www.comaryachts.it', logo: 'comar.svg', width: 250 },
   { name: 'Ansys', link: 'https://www.ansys.com/', logo: 'ansys.svg', width: 200, height: 80 },
